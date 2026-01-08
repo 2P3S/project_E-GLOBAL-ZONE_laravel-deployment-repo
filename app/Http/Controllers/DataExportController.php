@@ -263,8 +263,10 @@ class DataExportController extends Controller
             'sch_end_date as 종료 시간',
             'std_for_lang as 언어',
             'std_for_country as 국가',
+            'dept_for.dept_name as 유학생계열_학과',
             'sch_std_for as 유학생 학번',
             'std_for_name as 유학생 이름',
+            'dept_kor.dept_name as 참가 학생 계열_학과',
             'std_kor_id as 참가 학생 학번',
             'std_kor_name as 참가 학생 이름',
             DB::raw("(CASE WHEN res_state_of_permission = 1 THEN '승인' ELSE '미승인' END) AS '예약 승인 여부'"),
@@ -275,7 +277,9 @@ class DataExportController extends Controller
             ->join('schedules', 'schedules.sch_id', 'res_sch')
             ->join('sections', 'sections.sect_id', 'schedules.sch_sect')
             ->join('student_koreans as std_kor', 'std_kor.std_kor_id', 'res_std_kor')
+            ->join('departments as dept_kor', 'std_kor.std_kor_dept', 'dept_kor.dept_id')
             ->join('student_foreigners as std_for', 'std_for.std_for_id', 'sch_std_for')
+            ->join('departments as dept_for', 'std_for.std_for_dept', 'dept_for.dept_id')
             ->whereDate('sch_start_date', '>=', $start_date)
             ->whereDate('sch_start_date', '<=', $end_date)
             ->orderBy('sch_start_date')
